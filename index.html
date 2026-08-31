@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushi Das | AI/ML & Backend Developer</title>
+<meta name="description" content="Portfolio of Khushi Das, AI/ML Intern & Backend Developer specializing in FastAPI, RAG chatbots, and document processing systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --bg:#FDF6EC;
+    --pink:#FFC9DE;
+    --yellow:#FFE066;
+    --green:#B9F2D0;
+    --blue:#BFE3FF;
+    --orange:#FFB37B;
+    --purple:#E3D1FF;
+    --white:#FFFFFF;
+    --shadow:6px 6px 0px var(--ink);
+    --shadow-sm:4px 4px 0px var(--ink);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--bg);
+    border-bottom:3px solid var(--ink);
+  }
+  .nav-inner{
+    max-width:1100px;margin:0 auto;padding:14px 24px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .nav-logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:900;font-size:20px;
+    background:var(--yellow);
+    border:3px solid var(--ink);
+    padding:4px 12px;
+    box-shadow:var(--shadow-sm);
+  }
+  .nav-links{display:flex;gap:22px;font-weight:600;font-size:14px;}
+  .nav-links a{text-decoration:none;}
+  .nav-links a:hover{text-decoration:underline;text-decoration-thickness:2px;}
+  @media(max-width:680px){.nav-links{display:none;}}
+
+  /* ---------- Header ---------- */
+  .header-container{text-align:center;padding:70px 24px 50px;}
+  .top-headline{
+    display:inline-block;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:13px;
+    font-weight:700;
+    background:var(--white);
+    border:3px solid var(--ink);
+    padding:8px 18px;
+    box-shadow:var(--shadow-sm);
+    margin-bottom:28px;
+    transform:rotate(-2deg);
+  }
+  .main-name{
+    font-size:clamp(48px,9vw,90px);
+    font-weight:900;
+    line-height:1;
+    margin:0 0 10px;
+  }
+  .name-box{
+    border:4px solid var(--ink);
+    background:var(--pink);
+    padding:2px 20px;
+    display:inline-block;
+    box-shadow:var(--shadow);
+    transform:rotate(1deg);
+  }
+  .tagline{
+    max-width:56ch;
+    margin:20px auto 0;
+    font-size:17px;
+    font-weight:500;
+  }
+  .contact-row{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+  .pill{
+    border:3px solid var(--ink);
+    background:var(--white);
+    padding:10px 20px;
+    border-radius:50px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-weight:700;
+    font-size:14px;
+    text-decoration:none;
+    box-shadow:var(--shadow-sm);
+    transition:transform .15s;
+  }
+  .pill:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0px var(--ink);}
+
+  /* ---------- Section labels ---------- */
+  .section-label{
+    display:inline-block;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:900;
+    font-size:26px;
+    text-transform:uppercase;
+    background:var(--ink);
+    color:var(--bg);
+    padding:6px 18px;
+    margin:0 0 26px;
+    transform:rotate(-1deg);
+  }
+  section{padding:36px 0;}
+
+  /* ---------- Grid boxes ---------- */
+  .grid-container{display:flex;flex-wrap:wrap;gap:28px;}
+  .info-box{
+    background:var(--white);
+    border:4px solid var(--ink);
+    border-radius:26px;
+    padding:34px;
+    box-shadow:var(--shadow);
+    flex:1;min-width:320px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .info-box:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0px var(--ink);}
+  .full-width{flex:1 1 100%;}
+  .box-title{
+    font-size:15px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    display:inline-block;
+    background:var(--ink);
+    color:var(--bg);
+    padding:5px 14px;
+    margin-bottom:18px;
+    transform:rotate(-1deg);
+  }
+  .info-box p{font-size:16px;margin:0 0 10px;}
+  .info-box p:last-child{margin-bottom:0;}
+
+  /* skill tags */
+  .skill-tag{
+    background:var(--white);
+    border:2.5px solid var(--ink);
+    padding:6px 16px;
+    border-radius:20px;
+    display:inline-block;
+    margin:5px 5px 0 0;
+    font-weight:700;
+    font-size:13.5px;
+    box-shadow:2px 2px 0px var(--ink);
+  }
+
+  /* job entries */
+  .job-entry{margin-bottom:22px;}
+  .job-entry:last-child{margin-bottom:0;}
+  .job-role{font-size:18px;font-weight:700;}
+  .job-meta{font-size:13.5px;font-weight:600;opacity:.7;margin-bottom:8px;display:block;}
+  .job-entry ul{margin:6px 0 0;padding-left:20px;}
+  .job-entry li{margin-bottom:5px;font-size:15px;}
+
+  /* project card stack tags */
+  .stack-row{margin-top:12px;}
+  .stack-row span{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    background:var(--white);
+    border:2px solid var(--ink);
+    border-radius:14px;
+    padding:3px 10px;
+    margin:3px 4px 0 0;
+  }
+
+  /* education timeline */
+  .edu-item{margin-bottom:18px;}
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-item .deg{font-weight:700;font-size:15.5px;}
+  .edu-item .inst{font-size:14px;opacity:.8;}
+
+  /* activities */
+  .activity-box p{font-size:15.5px;}
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding:40px 24px 50px;
+    font-weight:700;
+    font-size:14px;
+  }
+  footer .footer-pill{
+    display:inline-block;
+    background:var(--yellow);
+    border:3px solid var(--ink);
+    border-radius:50px;
+    padding:10px 24px;
+    box-shadow:var(--shadow-sm);
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">KD</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<div class="header-container">
+  <span class="top-headline">AI/ML Intern · Backend &amp; AI Development</span>
+  <h1 class="main-name">KHUSHI <span class="name-box">DAS</span></h1>
+  <p class="tagline">Computer Science graduate building FastAPI backends, RAG chatbots, and document-intelligence systems — turning messy PDFs and textbooks into searchable, structured APIs.</p>
+
+  <div class="contact-row">
+    <a class="pill" href="tel:+919004021371">📞 +91 90040 21371</a>
+    <a class="pill" href="mailto:daskhushi@gmail.com">📧 daskhushi@gmail.com</a>
+    <a class="pill" href="https://github.com/Khushi17Das" target="_blank" rel="noopener">💻 GitHub</a>
+    <a class="pill" href="https://www.linkedin.com/in/khushi01das17" target="_blank" rel="noopener">🔗 LinkedIn</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <span class="section-label">About Me</span>
+    <div class="grid-container">
+      <div class="info-box full-width" style="background:var(--purple);">
+        <div class="box-title">Who I Am</div>
+        <p>Computer Science Engineering graduate with hands-on experience in Python, FastAPI, AI/ML, and backend development. I've developed RAG-based chatbots, AI-powered document processing systems, and educational platform APIs using FastAPI, ChromaDB, OpenAI, and SQL databases — with a strong foundation in machine learning, data preprocessing, and scalable backend architecture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <span class="section-label">The Stack</span>
+    <div class="grid-container">
+      <div class="info-box full-width" style="background:var(--green);">
+        <div class="box-title">Skills &amp; Tools</div>
+        <div>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">ChromaDB</span>
+          <span class="skill-tag">OpenAI API</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Predictive Modeling</span>
+          <span class="skill-tag">Feature Engineering</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Jupyter Notebook</span>
+          <span class="skill-tag">JavaScript (basics)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <span class="section-label">Professional Experience</span>
+    <div class="grid-container">
+      <div class="info-box full-width" style="background:var(--blue);">
+        <div class="job-entry">
+          <div class="job-role">Junior AI Developer — MSME &amp; NSIC Consultancy</div>
+          <span class="job-meta">08/2025 – Current · 1 yr 2 mo</span>
+          <ul>
+            <li>Developed AI/ML solutions and automation workflows to enhance functionality of business applications.</li>
+            <li>Processed data and implemented intelligent automation for streamlined workflows.</li>
+            <li>Built and maintained web-based applications and technical solutions to support user needs.</li>
+          </ul>
+        </div>
+        <div class="job-entry">
+          <div class="job-role">AI/ML Intern — Candela Infotech Global Solution Pvt. Ltd.</div>
+          <span class="job-meta">02/2026 – 08/2026 · 7 mo</span>
+          <ul>
+            <li>Developed AI/ML and backend solutions using Python and FastAPI across multiple real-world projects.</li>
+            <li>Built and integrated backend APIs, database workflows, and RAG-based systems for AI-powered applications.</li>
+            <li>Worked on document processing, academic content pipelines, and vector-based retrieval systems.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <span class="section-label">Major Projects</span>
+    <div class="grid-container">
+
+      <div class="info-box full-width" style="background:var(--yellow);">
+        <div class="box-title">Saral Siksha — Educational Platform Backend</div>
+        <p>Built backend APIs using Python, FastAPI, SQLAlchemy, PostgreSQL, and Pydantic for an educational platform with board-wise, class-wise, and subject-wise content management. Developed grade-aware academic APIs and organized 500+ learning resources with NCERT content ingestion.</p>
+        <div class="stack-row">
+          <span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>Pydantic</span>
+        </div>
+      </div>
+
+      <div class="info-box full-width" style="background:var(--orange);">
+        <div class="box-title">Educational RAG Chatbot</div>
+        <p>Built a RAG chatbot for CBSE textbook queries using semantic search and vector embeddings. Processed 800+ document chunks with PDF ingestion, chunking, and contextual retrieval via ChromaDB and OpenAI.</p>
+        <div class="stack-row">
+          <span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>OpenAI</span><span>RAG</span>
+        </div>
+      </div>
+
+      <div class="info-box full-width" style="background:var(--pink);">
+        <div class="box-title">Legal Discovery System — "Virtual Lawyer"</div>
+        <p>Developed a searchable legal database, reducing document search time by ~60%. Built an interactive Streamlit interface, improving information retrieval efficiency by ~40%.</p>
+        <div class="stack-row">
+          <span>Python</span><span>Streamlit</span><span>MySQL</span><span>Pandas</span><span>PyMuPDF</span><span>Regex</span><span>Aiven Cloud</span>
+        </div>
+      </div>
+
+      <div class="info-box full-width" style="background:var(--green);">
+        <div class="box-title">DOC-AUTHORIZER-APP-MASTER</div>
+        <p>Developed backend architecture from scratch with 20+ APIs for an AI-powered document processing platform. Migrated backend services from Flask to FastAPI and integrated database workflows and service-layer architecture.</p>
+        <div class="stack-row">
+          <span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Pydantic</span><span>REST APIs</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <span class="section-label">Academic Timeline</span>
+    <div class="grid-container">
+      <div class="info-box" style="background:var(--purple);">
+        <div class="edu-item">
+          <div class="deg">B.Tech, Computer Science &amp; Engineering</div>
+          <div class="inst">Apeejay Institute of Management &amp; Engineering (PTU) · 2022–2026</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">Higher Secondary (Science)</div>
+          <div class="inst">Pace Junior Science College · 2020–2022</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">Secondary Education</div>
+          <div class="inst">St. Xavier's English High School · 2020</div>
+        </div>
+      </div>
+
+      <div class="info-box" style="background:var(--blue);">
+        <div class="box-title">Core Competencies</div>
+        <p>Backend &amp; API Development (FastAPI, Python)</p>
+        <p>Vector Databases &amp; RAG (ChromaDB, OpenAI API)</p>
+        <p>Database Design (SQL, MySQL, PostgreSQL)</p>
+        <p>Problem Solving &amp; Feature Engineering</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="activities">
+  <div class="wrap">
+    <span class="section-label">Beyond the Code</span>
+    <div class="grid-container">
+      <div class="info-box full-width activity-box" style="background:var(--yellow);">
+        <div class="box-title">Stage &amp; Event Leadership</div>
+        <p>Led and coordinated teams for college fest performances — dance, drama, and modeling shows — managing rehearsals, logistics, and live execution under tight deadlines. Skills that carry over directly: team coordination, staying calm under pressure, and delivering on a fixed timeline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-pill">✨ Let's build something — daskhushi@gmail.com ✨</div>
+</footer>
+
+</body>
+</html>
